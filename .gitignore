@@ -1,0 +1,15 @@
+node_modules
+downloads/*
+!downloads/.gitkeep
+.omx
+.omx/**
+*.log
+.DS_Store
+Thumbs.db
+.nyc_output
+coverage
+.vscode
+.idea
+*.swp
+*.swo
+*~
