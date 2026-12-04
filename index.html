@@ -7,72 +7,17 @@
   <meta name="description" content="YouTube Playlist Downloader">
   <link rel="stylesheet" href="https://cdn.tailwindcss.com">
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0f; color: #e8e8ec; margin: 0; padding: 2rem; }
-    .hero { text-align: center; padding: 3rem 1rem; }
-    .hero h1 { font-size: 2rem; margin-bottom: 1rem; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2rem 0; }
-    .feature { background: #16161f; border: 1px solid #303036; padding: 1rem; border-radius: 0.5rem; }
-    .cta { text-align: center; margin: 2rem 0; }
-    .cta a { background: #ff006e; color: white; padding: 0.875rem 1.75rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; }
-    .cta a:hover { opacity: 0.9; }
-    footer { color: #71717a; font-size: 0.875rem; text-align: center; padding: 2rem 0; border-top: 1px solid #303036; }
+    :root{--b:#0a0a0f;--s:#12121a;--f:#e8e8ec;--m:#71717a;--a:#ff006e;--c:#16161f;--bd:#303036}
+    *{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:var(--b);color:var(--f);margin:0;min-height:100vh}.preloader{position:fixed;inset:0;background:var(--b);display:flex;align-items:center;justify-content:center;z-index:100;transition:opacity .6s}.preloader.hidden{opacity:0;visibility:hidden}.spinner{width:40px;height:40px;border:3px solid var(--bd);border-top-color:var(--a);border-radius:50%;animation:spin .8s linear infinite}.pulse{animation:pulse 2s ease infinite}.fade{animation:fadeIn .6s ease-out}.icon{width:30px;height:30px;margin-bottom:.5rem}.cta .btn{background:var(--a);color:white;padding:.75rem 1.5rem;border-radius:.5rem;font-weight:600;text-decoration:none;transition:.3s}.cta .btn:hover{background:#cc0055;transform:translateY(-2px)}.release-tag{display:inline-block;background:var(--a);color:var(--a);font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:.1rem .3rem;border-radius:.15rem;animation:pulse 2s ease}.release-link{color:var(--f);text-decoration:none;font-weight:500;transition:.3s}.release-link:hover{color:var(--a)}.footer{padding:2rem 0;border-top:1px solid var(--bd);text-align:center;color:var(--m);font-size:.75rem}.skip{position:absolute;top:-100px;left:0;padding:8px;background:var(--a);color:white;z-index:100;transition:top .3s}.skip:focus{top:0}.bg-layer{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse 80% 50% at 50% -20%, var(--a),transparent),radial-gradient(ellipse 60% 40% at 100% 100%, var(--s),transparent)}.noise{position:fixed;inset:0;opacity:.02;pointer-events:none;z-index:2;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/></filter></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>")}.keyframes{@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0ms!important;transition-duration:0ms!important}}.mobile{max-width:640px;margin:0 auto}
   </style>
-  <meta property="og:title" content="yt-playlist-downloader">
-  <meta property="og:description" content="Download YouTube playlists, videos, and Spotify tracks as high-quality MP4/MP3">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dinesh-nikam.github.io/yt-playlist-downloader/">
-  <meta property="og:image" content="data:,">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="yt-playlist-downloader">
-  <meta name="twitter:description" content="Download YouTube playlists, videos, and Spotify tracks as high-quality MP4/MP3">
 </head>
 <body>
-  <div class="hero">
-    <h1>yt-playlist-downloader</h1>
-    <p>A sleek, resilient terminal power tool for downloading YouTube playlists.</p>
-  </div>
-  <div class="features">
-    <div class="feature"><h3>🎯 Multi-Source</h3><p>YouTube playlists, videos, Spotify tracks</p></div>
-    <div class="feature"><h3>🖥️ ANSI TUI</h3><p>Live dashboard with progress bars</p></div>
-    <div class="feature"><h3>🎵 Studio Quality</h3><p>MP3 VBR0 and M4A AAC audio</p></div>
-<div class="feature"><h3>🛡️ Resilient & Fault-Tolerant</h3><p>Automatically detects and skips deleted, private, or geo-restricted tracks without stalling the batch queue. Includes SIGINT cleanup on abort.</p></div>
-  </div>
-  <div class="cta">
-    <a href="https://github.com/dinesh-nikam/yt-playlist-downloader/releases">Get it on GitHub</a>
-  </div>
-  <footer>
-    <p>Built with precision by Dinesh Nikam • MIT License</p>
-    <p><a href="https://github.com/dinesh-nikam/yt-playlist-downloader">GitHub Repository</a></p>
-  </footer>
-<script>
-document.addEventListener('DOMContentLoaded', async function() {
-  const releaseTag = document.getElementById('release-tag');
-  const releaseLink = document.getElementById('release-link');
-  const releaseDate = document.getElementById('release-date');
-  const releaseItem = document.getElementById('release-item');
-  try {
-    const response = await fetch('https://api.github.com/repos/dinesh-nikam/yt-playlist-downloader/releases/latest');
-    if (!response.ok) throw new Error('Network response was not ok');
-    const data = await response.json();
-    if (data.tag_name) {
-      releaseTag.textContent = data.tag_name;
-      releaseLink.href = data.html_url;
-      releaseLink.textContent = data.tag_name;
-      const date = new Date(data.published_at);
-      releaseDate.textContent = date.toLocaleDateString('en-US', {
-        year: 'numeric', month: 'long', day: 'numeric'
-      });
-    } else {
-      throw new Error('No tag_name in release data');
-    }
-  } catch (error) {
-    releaseTag.textContent = 'v1.2.0';
-    releaseLink.href = '/releases';
-    releaseLink.textContent = 'v1.2.0';
-    releaseDate.textContent = 'March 2025';
-    console.warn('GitHub API fetch failed, using fallback:', error.message);
-  }
-});
-</script>
-</body>
+  <a class="skip" href="#features">Skip to features</a>
+  <div class="bg-layer"></div>
+  <div class="noise"></div>
+  <div class="preloader" id="preloader"><div class="spinner"></div><span class="preloader-text">Load</span></div>
+  <div class="container mobile">
+    <header><div class="site-title">yt-playlist-downloader</div><div class="site-tagline">Download YouTube playlists, videos, and Spotify tracks</div></header>
+    <main><section class="hero"><h1>yt-playlist-downloader</h1><p>A sleek, resilient, zero-dependency terminal power tool for downloading YouTube playlists, single videos, and Spotify tracks in pristine quality.</p><div class="cta"><a href="https://github.com/dinesh-nikam/yt-playlist-downloader/releases" class="btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 16l5 5 5-5"/></svg>Get it</a><a href="/releases" class="btn-secondary">Browse →</a></div></section><section class="features" id="features"><div class="features-grid"><div class="feature-card"><div class="icon">🎯</div><h3>Multi-Source</h3><p>YouTube playlists, videos, Spotify tracks</p></div><div class="feature-card"><div class="icon">🖥️</div><h3>Zero-Dependency</h3><p>Live dashboard with progress bars</p></div><div class="feature-card"><div class="icon">🎵</div><h3>Studio Quality</h3><p>MP3 VBR0 and M4A AAC audio</p></div><div class="feature-card"><div class="icon">🛡️</div><h3>Resilient</h3><p>Skips deleted/private tracks</p></div></div></section><section class="releases" id="releases"><h2>Latest Release</h2><div class="release-item"><span class="release-tag" id="release-tag">Fetching...</span><a href="#" class="release-link" id="release-link">No release found</a><span class="release-date" id="release-date"></span></div></section></main><footer><p>Built with precision by <a href="https://github.com/dinesh-nikam" target="_blank" rel="noopener">Dinesh Nikam</a> &amp; contributors.• MIT License.</p><p><a href="https://github.com/dinesh-nikam/yt-playlist-downloader/issues" target="_blank" rel="noopener">Report issues</a>&nbsp;•&nbsp;<a href="https://github.com/dinesh-nikam/yt-playlist-downloader" target="_blank" rel="noopener">GitHub Repository</a></p></footer></div>
+<script>document.addEventListener('DOMContentLoaded',function(){const p=document.getElementById('preloader');if(p)setTimeout(()=>p.classList.add('hidden'),2000);const rt=document.getElementById('release-tag');const rl=document.getElementById('release-link');const rd=document.getElementById('release-date');try{const resp=await fetch('https://api.github.com/repos/dinesh-nikam/yt-playlist-downloader/releases/latest');if(!resp.ok)throw new Error('Network error');const data=await resp.json();if(data.tag_name){rt.textContent=data.tag_name;rl.href=data.html_url;rt.textContent=data.tag_name;const d=new Date(data.published_at);rd.textContent=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});}else{throw new Error('No tag')}}catch(e){rt.textContent='v1.2.0';rl.href='/releases';rt.textContent='v1.2.0';rd.textContent='March 2025';console.warn('API failed, fallback:',e.message)}}).catch(()=>{rt.textContent='v1.2.0';rl.href='/releases';rt.textContent='v1.2.0';rd.textContent='March 2025'})</script><script>Prism.highlightAll()</script></body>
 </html>
